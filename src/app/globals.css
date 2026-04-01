@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #ccff00;
+  --color-secondary: #00f2ff;
+  --color-accent: #ff00ff;
+  --color-dark: #050505;
+  --color-surface: #121212;
+  --color-glass: rgba(255, 255, 255, 0.05);
+  
+  --font-heading: "Inter", system-ui, sans-serif;
+  
+  --shadow-neon-primary: 0 0 15px rgba(204, 255, 0, 0.4);
+  --shadow-neon-secondary: 0 0 15px rgba(0, 242, 255, 0.4);
+  
+  --animate-pulse-slow: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-float: float 6s ease-in-out infinite;
+}
+
+:root {
+  --background: #050505;
+  --foreground: #ffffff;
+  --primary: #ccff00;
+  --secondary: #00f2ff;
+  --accent: #ff00ff;
+}
+
+@layer base {
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  .glass {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  }
+
+  .glass-dark {
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .neon-text-primary {
+    text-shadow: 0 0 10px rgba(204, 255, 0, 0.8), 0 0 20px rgba(204, 255, 0, 0.4);
+  }
+
+  .neon-border-primary {
+    border-color: var(--primary);
+    box-shadow: 0 0 10px rgba(204, 255, 0, 0.3);
+  }
+
+  .btn-primary {
+    @apply bg-primary text-black font-bold py-3 px-8 rounded-full transition-all duration-300 hover:scale-105 hover:shadow-[0_0_20px_rgba(204,255,0,0.6)] active:scale-95;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+.noise {
+  background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+  filter: contrast(150%) brightness(100%);
+  opacity: 0.05;
+  pointer-events: none;
+}
